@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contáctanos en Osmi Bakery: reserva tu mesa, encarga postres personalizados, consulta horarios y ubica nuestra cafetería en Barranco, Lima.">
+  <title>Contacto | Osmi Bakery</title>
+  <link rel="icon" type="image/png" href="img/logo-osmi.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-senda sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="img/logo-osmi.png" alt="Logo Osmi Bakery" class="brand-logo-img">
+          <span class="brand-text">Bakery</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mostrar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-espresso position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+              <i class="bi bi-bag-heart me-1"></i> Pedido
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count-badge d-none">0</span>
+            </button>
+            <a href="#formulario-contacto" class="btn btn-terracotta">Escribir ahora</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Encabezado de página -->
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contacto</li>
+          </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-2">Visítanos o Reserva</h1>
+        <p class="lead opacity-75 mb-0" style="max-width: 640px;">
+          Reserva una mesa en Osmi Bakery para disfrutar nuestro desayuno artesanal, encarga boxes corporativos o inscríbete a nuestros talleres.
+        </p>
+      </div>
+    </section>
+
+    <!-- Formulario y Datos Directos -->
+    <section id="formulario-contacto" class="py-5">
+      <div class="container py-2">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7">
+            <article class="contact-panel">
+              <span class="section-kicker">Atención personalizada</span>
+              <h2 class="h3 fw-bold mb-3">Envíanos tu consulta o reserva</h2>
+
+              <!-- Alerta dinámica al enviar formulario -->
+              <div id="contactSuccessAlert" class="alert alert-success alert-dismissible fade show d-none" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span id="contactSuccessMsg">Tu mensaje ha sido enviado.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+              </div>
+
+              <form id="contactForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="nombreInput" class="form-label fw-semibold">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombreInput" placeholder="Ej. Jazmín Paredes" required>
+                    <div class="invalid-feedback">Por favor, ingresa tu nombre.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="telefonoInput" class="form-label fw-semibold">Teléfono / WhatsApp</label>
+                    <input type="text" class="form-control" id="telefonoInput" placeholder="+51 999 888 777" required>
+                    <div class="invalid-feedback">Ingresa un teléfono de contacto.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="correoInput" class="form-label fw-semibold">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correoInput" placeholder="nombre@correo.com" required>
+                    <div class="invalid-feedback">Ingresa un correo electrónico válido.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="motivoSelect" class="form-label fw-semibold">Motivo de consulta</label>
+                    <select class="form-select" id="motivoSelect" required>
+                      <option value="" selected disabled>Selecciona una opción...</option>
+                      <option value="Reserva de mesa">Reserva de mesa</option>
+                      <option value="Encargo de pastelería / tortas">Encargo de pastelería o boxes</option>
+                      <option value="Taller de catación y V60">Taller de catación y V60</option>
+                      <option value="Pedido mayorista (B2B)">Pedido mayorista para empresas</option>
+                      <option value="Consulta general">Consulta general / Sugerencia</option>
+                    </select>
+                    <div class="invalid-feedback">Selecciona el motivo de tu mensaje.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="sedeSelect" class="form-label fw-semibold">Sede de preferencia</label>
+                    <select class="form-select" id="sedeSelect" required>
+                      <option value="Barranco - Casa Matriz">Barranco — Casa Matriz y Horno (Av. Pedro de Osma 214)</option>
+                      <option value="Miraflores - Barra Express">Miraflores — Barra Express (Calle Bolívar 318)</option>
+                      <option value="Tienda Online">Tienda Online / Envíos Lima</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="mensajeTextarea" class="form-label fw-semibold">Mensaje o detalle</label>
+                    <textarea class="form-control" id="mensajeTextarea" rows="4" placeholder="Indícanos fecha, hora, número de personas o el detalle de tu pedido..." required></textarea>
+                    <div class="invalid-feedback">Escribe un breve mensaje antes de enviar.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="si" id="privacidadCheck" required>
+                      <label class="form-check-label small text-muted" for="privacidadCheck">
+                        Acepto el tratamiento de mis datos para responder a esta solicitud.
+                      </label>
+                      <div class="invalid-feedback">Debes aceptar para continuar.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <button class="btn btn-terracotta px-4 py-2" type="submit">
+                      <i class="bi bi-send-fill me-2"></i>Enviar solicitud
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </article>
+          </div>
+
+          <!-- Información lateral y lista de canales -->
+          <div class="col-lg-5">
+            <article class="contact-panel bg-espresso text-white mb-4">
+              <h2 class="h4 text-white fw-bold mb-3">Canales Directos</h2>
+              <ul class="list-unstyled mb-4">
+                <li class="d-flex gap-3 mb-3">
+                  <i class="bi bi-geo-alt-fill text-warning fs-5"></i>
+                  <div>
+                    <strong class="d-block">Casa Matriz Barranco</strong>
+                    <span class="small opacity-75">Av. Pedro de Osma 214, Barranco, Lima</span>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 mb-3">
+                  <i class="bi bi-clock-fill text-warning fs-5"></i>
+                  <div>
+                    <strong class="d-block">Horario de Atención</strong>
+                    <span class="small opacity-75">Lunes a Domingo · 7:30 a.m. a 9:00 p.m.</span>
+                  </div>
+                </li>
+                <li class="d-flex gap-3 mb-3">
+                  <i class="bi bi-envelope-fill text-warning fs-5"></i>
+                  <div>
+                    <strong class="d-block">Correo Electrónico</strong>
+                    <span class="small opacity-75">hola@osmibakery.pe</span>
+                  </div>
+                </li>
+                <li class="d-flex gap-3">
+                  <i class="bi bi-telephone-fill text-warning fs-5"></i>
+                  <div>
+                    <strong class="d-block">Teléfono &amp; Pedidos</strong>
+                    <span class="small opacity-75">+51 984 321 650</span>
+                  </div>
+                </li>
+              </ul>
+
+              <a href="https://maps.google.com/?q=Av.+Pedro+de+Osma+214,+Barranco,+Lima" target="_blank" rel="noopener noreferrer" class="btn btn-warning rounded-pill fw-semibold w-100">
+                <i class="bi bi-map me-1"></i> Abrir ruta en Google Maps
+              </a>
+            </article>
+
+            <article class="contact-panel">
+              <h3 class="h5 fw-bold mb-2">¿Eventos o coffee breaks corporativos?</h3>
+              <p class="small text-muted mb-3">
+                Preparamos cajas de viennoiserie, termos de café filtrado y bocaditos artesanales para reuniones y celebraciones.
+              </p>
+              <ol class="small ps-3 mb-0 text-muted">
+                <li>Elige tus variedades de pastelería y bebidas.</li>
+                <li>Confirma fecha y dirección con 48 horas de anticipación.</li>
+                <li>Recibe tu pedido recién horneado en tu oficina o evento.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla HTML de Sedes, Horarios y Talleres (con plugin jQuery DataTables) -->
+    <section class="py-5 bg-sand">
+      <div class="container py-2">
+        <div class="mb-4">
+          <span class="section-kicker">Agenda semanal</span>
+          <h2 class="section-title">Horarios de atención y talleres en Osmi Bakery</h2>
+          <p class="section-subtitle">
+            Consulta la disponibilidad por sede, zonas de estudio y nuestras sesiones semanales de café y repostería.
+          </p>
+        </div>
+
+        <div class="contact-panel">
+          <div class="table-responsive">
+            <table id="horariosTable" class="table table-hover align-middle table-senda w-100">
+              <thead>
+                <tr>
+                  <th>Sede / Actividad</th>
+                  <th>Días</th>
+                  <th>Horario</th>
+                  <th>Servicios incluidos</th>
+                  <th>Disponibilidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Barranco — Casa Matriz</strong></td>
+                  <td>Lunes a Domingo</td>
+                  <td>07:30 – 21:00</td>
+                  <td>Barra completa, terraza jardín, horno de pastelería</td>
+                  <td><span class="badge text-bg-success">Abierto</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Miraflores — Barra Express</strong></td>
+                  <td>Lunes a Sábado</td>
+                  <td>08:00 – 20:30</td>
+                  <td>Espresso bar, filtrados, vitrina dulce y granos</td>
+                  <td><span class="badge text-bg-success">Abierto</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cata y Maridaje Dulce</strong></td>
+                  <td>Miércoles</td>
+                  <td>17:30 – 18:30</td>
+                  <td>Degustación guiada de café peruano + mini tartas</td>
+                  <td><span class="badge text-bg-warning text-dark">Ingreso libre</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Taller Métodos Filtrados (V60)</strong></td>
+                  <td>Sábados</td>
+                  <td>10:00 – 12:00</td>
+                  <td>Materiales, guía impresa y bolsa 250 g</td>
+                  <td><span class="badge text-bg-primary">Cupos limitados</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Zona Coworking Barranco</strong></td>
+                  <td>Lunes a Viernes</td>
+                  <td>08:00 – 18:00</td>
+                  <td>Wi-Fi fibra óptica y tomas de corriente</td>
+                  <td><span class="badge text-bg-success">Disponible</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Despacho Tienda Online</strong></td>
+                  <td>Martes y Viernes</td>
+                  <td>09:00 – 17:00</td>
+                  <td>Reparto en Lima Metropolitana y provincias</td>
+                  <td><span class="badge text-bg-secondary">Programado</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa de Ubicación -->
+    <section class="py-5">
+      <div class="container py-2">
+        <div class="row align-items-end mb-4">
+          <div class="col-md-8">
+            <span class="section-kicker">Cómo llegar</span>
+            <h2 class="section-title mb-0">Nuestra cafetería en el corazón de Barranco</h2>
+          </div>
+          <div class="col-md-4 text-md-end mt-2 mt-md-0">
+            <span class="small text-muted"><i class="bi bi-bicycle me-1"></i> Contamos con estacionamiento para bicicletas</span>
+          </div>
+        </div>
+
+        <div class="map-frame-wrapper">
+          <iframe
+            title="Mapa de ubicación de Osmi Bakery en Barranco, Lima"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-77.0285%2C-12.1535%2C-77.0155%2C-12.1435&amp;layer=mapnik&amp;marker=-12.1485%2C-77.0218"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="img/logo-osmi-light.png" alt="Logo Osmi Bakery" class="footer-logo-img">
+            <span class="fs-5 font-display fw-bold text-white ms-2">Bakery</span>
+          </div>
+          <p class="small">
+            Cafetería de especialidad y pastelería artesanal comprometida con el café peruano trazable, la masa madre y los momentos cálidos.
+          </p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="https://sca.coffee/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="SCA"><i class="bi bi-globe2"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5>Explorar</h5>
+          <ul class="list-unstyled small">
+            <li><a href="index.html" class="footer-link">Inicio</a></li>
+            <li><a href="nosotros.html" class="footer-link">Nosotros</a></li>
+            <li><a href="productos.html" class="footer-link">Productos</a></li>
+            <li><a href="contacto.html" class="footer-link">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h5>Nuestras Sedes</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><strong class="text-white">Barranco:</strong> Av. Pedro de Osma 214</li>
+            <li><strong class="text-white">Miraflores:</strong> Calle Bolívar 318</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Atención Directa</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-envelope me-2 text-warning"></i>hola@osmibakery.pe</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i>+51 984 321 650</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small">
+        <p class="mb-2 mb-md-0">&copy; 2026 Osmi Bakery. Todos los derechos reservados.</p>
+        <p class="mb-0 opacity-75">Proyecto web desarrollado con HTML5, CSS3, Bootstrap 5 y jQuery.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offcanvas Carrito -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-display fw-bold" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-heart text-danger me-2"></i>Tu Pedido · Osmi Bakery
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartFeedback" class="alert alert-success d-none" role="alert">
+        <i class="bi bi-check-circle-fill me-1"></i> ¡Pedido registrado! Coordina tu entrega o recojo en esta página.
+      </div>
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto"></div>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">Total estimado:</span>
+          <span id="cartTotalAmount" class="fs-4 fw-bold font-display text-dark">S/ 0.00</span>
+        </div>
+        <button id="checkoutBtn" class="btn btn-terracotta w-100" type="button" disabled>Confirmar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div id="liveCartToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="liveCartToastBody" class="toast-body">Producto agregado.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn-back-to-top" class="btn btn-terracotta shadow" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

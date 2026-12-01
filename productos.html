@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carta de Osmi Bakery: pastelería artesanal, café peruano en grano, bebidas de barra y métodos de extracción.">
+  <title>Productos | Osmi Bakery</title>
+  <link rel="icon" type="image/png" href="img/logo-osmi.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-senda sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="img/logo-osmi.png" alt="Logo Osmi Bakery" class="brand-logo-img">
+          <span class="brand-text">Bakery</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mostrar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="productos.html">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-espresso position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+              <i class="bi bi-bag-heart me-1"></i> Pedido
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count-badge d-none">0</span>
+            </button>
+            <a href="contacto.html#formulario-contacto" class="btn btn-terracotta">Reservar mesa</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Encabezado de página -->
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Productos</li>
+          </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-2">Carta de Cafetería &amp; Bakery</h1>
+        <p class="lead opacity-75 mb-0" style="max-width: 640px;">
+          Pastelería recién horneada cada mañana, bebidas de barra de especialidad, granos peruanos tostados y accesorios para casa.
+        </p>
+      </div>
+    </section>
+
+    <!-- Catálogo principal -->
+    <section class="py-5">
+      <div class="container py-2">
+        <!-- Alerta informativa Bootstrap -->
+        <div class="alert alert-warning d-flex align-items-center justify-content-between flex-wrap gap-2 shadow-sm mb-4" role="alert">
+          <div>
+            <i class="bi bi-truck me-2"></i>
+            <strong>Envío gratuito en Lima Metropolitana</strong> por compras desde <strong>S/ 90.00</strong> en pastelería, granos y métodos.
+          </div>
+          <span class="badge text-bg-dark">Horneado cada mañana</span>
+        </div>
+
+        <!-- Filtros por categoría y búsqueda -->
+        <div class="row g-3 align-items-center justify-content-between mb-4">
+          <div class="col-lg-8 d-flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+            <button type="button" class="filter-btn active" data-category="all">Todos</button>
+            <button type="button" class="filter-btn" data-category="pasteleria">Pastelería</button>
+            <button type="button" class="filter-btn" data-category="bebida">Bebidas de Barra</button>
+            <button type="button" class="filter-btn" data-category="grano">Café en Grano</button>
+            <button type="button" class="filter-btn" data-category="metodos">Métodos</button>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input id="productSearchInput" type="search" class="form-control" placeholder="Buscar croissant, flat white, V60...">
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuadrícula de productos con Bootstrap Cards -->
+        <div class="row g-4" id="catalogGrid">
+          <!-- Producto 1 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="grano">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-accent">Origen Único</span>
+                <img src="img/producto1.jpg" class="card-img-top" alt="Bolsa de café Villa Rica Origen 250g">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Villa Rica Origen (250g)"
+                    data-img="img/producto1.jpg"
+                    data-category-label="Café en Grano"
+                    data-origin="Oxapampa · 1,750 m s. n. m."
+                    data-price="42.00"
+                    data-desc="Lote de variedad Caturra y Bourbon con proceso lavado. Taza balanceada con notas a cacao amargo, panela y naranja dulce.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Café en Grano</small>
+                <h2 class="h5 card-title fw-bold mt-1">Villa Rica Origen</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>Cacao amargo y naranja dulce</li>
+                  <li>Presentación: 250 g (grano o molido)</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 42.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Villa Rica Origen (250g)" data-price="42.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 2 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="bebida">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-sage">Filtrado</span>
+                <img src="img/producto2.jpg" class="card-img-top" alt="Jarra Chemex con café filtrado de altura">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Chemex de Altura"
+                    data-img="img/producto2.jpg"
+                    data-category-label="Bebida de Barra"
+                    data-origin="Quillabamba, Cusco · 1,900 m s. n. m."
+                    data-price="16.00"
+                    data-desc="Extracción limpia en jarra Chemex para disfrutar solo o compartir. Resalta notas florales a jazmín, durazno y miel de abeja.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Bebidas de Barra</small>
+                <h2 class="h5 card-title fw-bold mt-1">Chemex de Altura</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>Jazmín, durazno y miel</li>
+                  <li>Servicio en jarra de 350 ml</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 16.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Chemex de Altura" data-price="16.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 3 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="pasteleria">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge">Favorito Osmi</span>
+                <img src="img/producto3.jpg" class="card-img-top" alt="Croissant artesanal y tarta de chocolate">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Dúo Croissant & Tarta Cacao"
+                    data-img="img/producto3.jpg"
+                    data-category-label="Pastelería Artesanal"
+                    data-origin="Horno Osmi · Cacao Piura 70%"
+                    data-price="24.00"
+                    data-desc="Combinación de croissant laminado con mantequilla fermentada y tartaleta cremosa de ganache de cacao blanco de Piura.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Pastelería</small>
+                <h2 class="h5 card-title fw-bold mt-1">Dúo Croissant &amp; Cacao</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>Laminado de 72 horas de fermentación</li>
+                  <li>Ganache de cacao fino de aroma</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 24.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Dúo Croissant & Tarta Cacao" data-price="24.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 4 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="metodos">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-accent">Nuevo</span>
+                <img src="img/producto4.jpg" class="card-img-top" alt="Kit V60 de cerámica terracota y jarra">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Kit Filtrado V60 Terracota"
+                    data-img="img/producto4.jpg"
+                    data-category-label="Métodos de Extracción"
+                    data-origin="Cerámica artesanal + vidrio borosilicato"
+                    data-price="135.00"
+                    data-desc="Incluye dripper V60 de cerámica con retención térmica superior, servidor acanalado de 500 ml y 40 filtros de papel.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Métodos</small>
+                <h2 class="h5 card-title fw-bold mt-1">Kit Filtrado V60 Terracota</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>Cono cerámico + jarra 500 ml</li>
+                  <li>Incluye receta impresa y filtros</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 135.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Kit Filtrado V60 Terracota" data-price="135.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 5 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="bebida">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge">Clásico</span>
+                <img src="img/producto5.jpg" class="card-img-top" alt="Flat White doble espresso con arte latte">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Flat White Doble Origen"
+                    data-img="img/producto5.jpg"
+                    data-category-label="Bebida de Barra"
+                    data-origin="Blend Osmi · Tueste medio"
+                    data-price="14.50"
+                    data-desc="Doble shot de espresso ristretto con microespuma sedosa de leche fresca o bebida de avena barista.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Bebidas de Barra</small>
+                <h2 class="h5 card-title fw-bold mt-1">Flat White Doble</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>Avellana tostada y caramelo</li>
+                  <li>Disponible con leche vegetal</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 14.50</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Flat White Doble Origen" data-price="14.50">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 6 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="pasteleria">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-sage">Recién horneado</span>
+                <img src="img/producto6.jpg" class="card-img-top" alt="Croissants y pain au chocolat en plato de cerámica">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Caja Viennoiserie x3"
+                    data-img="img/producto6.jpg"
+                    data-category-label="Pastelería Artesanal"
+                    data-origin="Horneado diario 7:00 a.m."
+                    data-price="29.00"
+                    data-desc="Selección de dos croissants clásicos de mantequilla y un pain au chocolat relleno de barras de cacao amazónico.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Pastelería</small>
+                <h2 class="h5 card-title fw-bold mt-1">Caja Viennoiserie x3</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>2 croissants + 1 pain au chocolat</li>
+                  <li>Masa madre de fermentación lenta</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 29.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Caja Viennoiserie x3" data-price="29.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 7 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="grano">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-accent">89 pts SCA</span>
+                <img src="img/carousel1.jpg" class="card-img-top" alt="Café Chanchamayo Honey preparado con precisión">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Chanchamayo Honey (250g)"
+                    data-img="img/carousel1.jpg"
+                    data-category-label="Café en Grano"
+                    data-origin="Junín · 1,820 m s. n. m."
+                    data-price="45.00"
+                    data-desc="Micro-lote de proceso yellow honey con secado en camas elevadas. Dulzor intenso a mango maduro, azúcar rubia y té negro.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Café en Grano</small>
+                <h2 class="h5 card-title fw-bold mt-1">Chanchamayo Honey</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>Mango maduro y azúcar rubia</li>
+                  <li>Micro-lote · 250 g</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 45.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Chanchamayo Honey (250g)" data-price="45.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Producto 8 -->
+          <div class="col-sm-6 col-lg-3 catalog-item" data-category="metodos">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge">Para Regalo</span>
+                <img src="img/carousel2.jpg" class="card-img-top" alt="Experiencia de cata y calibración espresso">
+                <div class="card-hover-overlay">
+                  <button type="button" class="btn btn-light btn-sm rounded-pill fw-semibold btn-quick-view"
+                    data-bs-toggle="modal" data-bs-target="#productQuickViewModal"
+                    data-name="Pack Cata 3 Orígenes"
+                    data-img="img/carousel2.jpg"
+                    data-category-label="Métodos y Experiencias"
+                    data-origin="Osmi Bakery · 3 orígenes x 100g"
+                    data-price="58.00"
+                    data-desc="Trilogía degustación con 3 orígenes peruanos de 100 g cada uno más guía de ratios y ficha de cata para casa.">
+                    <i class="bi bi-eye me-1"></i> Vista rápida
+                  </button>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <small class="text-uppercase text-muted fw-bold">Métodos</small>
+                <h2 class="h5 card-title fw-bold mt-1">Pack Cata 3 Orígenes</h2>
+                <ul class="tasting-notes mb-3">
+                  <li>3 bolsas de 100 g + ficha de cata</li>
+                  <li>Ideal para regalo o degustación</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 58.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Pack Cata 3 Orígenes" data-price="58.00">
+                    <i class="bi bi-bag-plus me-1"></i> Agregar
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="noProductsFound" class="alert alert-light border text-center py-4 mt-4 d-none" role="status">
+          <i class="bi bi-emoji-neutral fs-3 d-block mb-2"></i>
+          No encontramos productos que coincidan con tu búsqueda. Prueba con otra categoría.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="img/logo-osmi-light.png" alt="Logo Osmi Bakery" class="footer-logo-img">
+            <span class="fs-5 font-display fw-bold text-white ms-2">Bakery</span>
+          </div>
+          <p class="small">
+            Cafetería de especialidad y pastelería artesanal comprometida con el café peruano trazable, la masa madre y los momentos cálidos.
+          </p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="https://sca.coffee/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="SCA"><i class="bi bi-globe2"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5>Explorar</h5>
+          <ul class="list-unstyled small">
+            <li><a href="index.html" class="footer-link">Inicio</a></li>
+            <li><a href="nosotros.html" class="footer-link">Nosotros</a></li>
+            <li><a href="productos.html" class="footer-link">Productos</a></li>
+            <li><a href="contacto.html" class="footer-link">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h5>Nuestras Sedes</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><strong class="text-white">Barranco:</strong> Av. Pedro de Osma 214</li>
+            <li><strong class="text-white">Miraflores:</strong> Calle Bolívar 318</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Atención Directa</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-envelope me-2 text-warning"></i>hola@osmibakery.pe</li>
+            <li><i class="bi bi-telephone me-2 text-warning"></i>+51 984 321 650</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small">
+        <p class="mb-2 mb-md-0">&copy; 2026 Osmi Bakery. Todos los derechos reservados.</p>
+        <p class="mb-0 opacity-75">Proyecto web desarrollado con HTML5, CSS3, Bootstrap 5 y jQuery.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Vista Rápida Bootstrap -->
+  <div class="modal fade" id="productQuickViewModal" tabindex="-1" aria-labelledby="quickViewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="row g-0">
+          <div class="col-md-5 bg-sand">
+            <img id="quickViewImg" src="img/producto1.jpg" alt="Vista previa del producto" class="w-100 h-100 object-fit-cover" style="min-height: 280px;">
+          </div>
+          <div class="col-md-7 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span id="quickViewCategory" class="badge rounded-pill text-bg-warning text-dark">Categoría</span>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <h3 id="quickViewTitle" class="font-display fw-bold mb-1">Producto</h3>
+            <p id="quickViewOrigin" class="small text-muted mb-3">Origen</p>
+            <p id="quickViewDesc" class="mb-4">Descripción del producto.</p>
+            <div class="mt-auto d-flex align-items-center justify-content-between border-top pt-3">
+              <span id="quickViewPrice" class="price-tag fs-3">S/ 0.00</span>
+              <button id="quickViewAddBtn" type="button" class="btn btn-terracotta btn-add-cart" data-bs-dismiss="modal">
+                <i class="bi bi-bag-plus me-1"></i> Agregar al pedido
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Carrito -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-display fw-bold" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-heart text-danger me-2"></i>Tu Pedido · Osmi Bakery
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartFeedback" class="alert alert-success d-none" role="alert">
+        <i class="bi bi-check-circle-fill me-1"></i> ¡Pedido registrado! Coordina tu entrega o recojo en <a href="contacto.html" class="alert-link">Contacto</a>.
+      </div>
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto"></div>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">Total estimado:</span>
+          <span id="cartTotalAmount" class="fs-4 fw-bold font-display text-dark">S/ 0.00</span>
+        </div>
+        <button id="checkoutBtn" class="btn btn-terracotta w-100" type="button" disabled>Confirmar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div id="liveCartToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="liveCartToastBody" class="toast-body">Producto agregado.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn-back-to-top" class="btn btn-terracotta shadow" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Osmi Bakery — Cafetería de especialidad y pastelería artesanal en Barranco y Miraflores. Café peruano recién tostado, croissants y postres horneados cada mañana.">
+  <title>Osmi Bakery | Cafetería &amp; Pastelería Artesanal</title>
+  <link rel="icon" type="image/png" href="img/logo-osmi.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Alerta promocional Bootstrap -->
+  <div class="alert promo-banner alert-dismissible fade show text-center" role="alert">
+    <i class="bi bi-stars me-1"></i>
+    <strong>Especial de la semana en Osmi Bakery:</strong> Dúo Croissant &amp; Tarta de Cacao + Café Filtrado con <strong>15% de descuento</strong>.
+    <a href="productos.html" class="text-warning fw-semibold ms-2 text-decoration-underline">Ver carta</a>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar aviso"></button>
+  </div>
+
+  <!-- Encabezado y Menú de Navegación -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-senda sticky-top" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="img/logo-osmi.png" alt="Logo Osmi Bakery" class="brand-logo-img">
+          <span class="brand-text">Bakery</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mostrar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="nosotros.html">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="productos.html">Productos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contacto.html">Contacto</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-espresso position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+              <i class="bi bi-bag-heart me-1"></i> Pedido
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count-badge d-none">0</span>
+            </button>
+            <a href="contacto.html#formulario-contacto" class="btn btn-terracotta">Reservar mesa</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Banner Hero Principal -->
+    <section class="hero-section">
+      <img src="img/banner.jpg" alt="Barista preparando café filtrado en Osmi Bakery" class="hero-bg-img">
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 animate-fade-up">
+            <span class="badge rounded-pill text-bg-warning text-dark px-3 py-2 mb-3 fw-semibold">
+              <i class="bi bi-geo-alt-fill me-1"></i> Cafetería &amp; Horno Artesanal en Lima
+            </span>
+            <h1 class="hero-title mb-3">Osmi Bakery: café de especialidad y pastelería recién horneada.</h1>
+            <p class="hero-lead mb-4">
+              Combinamos granos peruanos de altura tostados en pequeños lotes con croissants hojaldrados, tartas de cacao y bebidas de autor hechas al momento.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="productos.html" class="btn btn-terracotta btn-lg animate-pulse-cta">
+                Explorar carta <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="#carrusel-osmi" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                Ver vitrina
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 animate-fade-up animate-delay-1">
+            <article class="hero-floating-card animate-float">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-uppercase small fw-bold text-warning">Recomendación de la Casa</span>
+                <span class="badge bg-success-subtle text-success-emphasis">88.5 pts SCA</span>
+              </div>
+              <h2 class="h4 text-white mb-2">Box Mañana Osmi + Café</h2>
+              <p class="small text-light opacity-75 mb-3">
+                Bolsa de café Villa Rica (250 g) acompañada de nuestro croissant de mantequilla fermentada y tarta de ganache de cacao Piura.
+              </p>
+              <ul class="list-unstyled small mb-3">
+                <li class="mb-1"><i class="bi bi-check2-circle text-warning me-2"></i>Horneado diario a las 7:00 a.m.</li>
+                <li class="mb-1"><i class="bi bi-check2-circle text-warning me-2"></i>Tueste medio ligero semanal</li>
+                <li><i class="bi bi-check2-circle text-warning me-2"></i>Molido personalizado sin costo</li>
+              </ul>
+              <div class="d-flex align-items-center justify-content-between pt-2 border-top border-light border-opacity-25">
+                <span class="fs-5 fw-bold text-white">S/ 42.00 <small class="fw-normal opacity-75">/ Café 250g</small></span>
+                <button class="btn btn-sm btn-warning rounded-pill fw-semibold px-3 btn-add-cart" data-name="Café Villa Rica Origen (250g)" data-price="42.00">
+                  Agregar
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrusel de Imágenes Bootstrap -->
+    <section id="carrusel-osmi" class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-4">
+          <span class="section-kicker">Nuestra barra y vitrina</span>
+          <h2 class="section-title">El aroma de cada mañana en Osmi Bakery</h2>
+          <p class="section-subtitle mx-auto">
+            Disfruta una pausa acogedora con métodos filtrados, espresso calibrado y pastelería de masa madre.
+          </p>
+        </div>
+
+        <div id="heroCarousel" class="carousel slide senda-carousel" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="img/carousel1.jpg" class="d-block w-100" alt="Café filtrado V60 calibrado con balanza">
+              <div class="carousel-caption d-block">
+                <h3>Métodos Filtrados de Origen</h3>
+                <p class="mb-0 d-none d-md-block">Extracción manual en V60 y Chemex para resaltar notas florales y frutales de nuestros granos peruanos.</p>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img src="img/carousel2.jpg" class="d-block w-100" alt="Barista preparando espresso en la barra de Osmi Bakery">
+              <div class="carousel-caption d-block">
+                <h3>Barra de Espresso &amp; Arte Latte</h3>
+                <p class="mb-0 d-none d-md-block">Calibración diaria con leche fresca de establo local o bebidas vegetales cremosas.</p>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img src="img/carousel3.jpg" class="d-block w-100" alt="Vitrina con croissants dorados y café filtrado en Chemex">
+              <div class="carousel-caption d-block">
+                <h3>Pastelería &amp; Viennoiserie Artesanal</h3>
+                <p class="mb-0 d-none d-md-block">Horneado cada mañana: croissants hojaldrados, pain au chocolat y tartas de cacao fino.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Propuesta de valor (3 artículos semánticos) -->
+    <section class="py-5 bg-sand">
+      <div class="container py-3">
+        <div class="row justify-content-between align-items-end mb-4">
+          <div class="col-lg-7">
+            <span class="section-kicker">¿Por qué Osmi Bakery?</span>
+            <h2 class="section-title mb-0">Tres pilares que definen nuestra cafetería</h2>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+            <a href="nosotros.html" class="btn btn-outline-espresso">Conoce nuestra historia</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="feature-card p-4 h-100">
+              <div class="icon-box mb-3"><i class="bi bi-cup-hot-fill"></i></div>
+              <h3 class="h5 fw-bold">Café Peruano Trazable</h3>
+              <p class="text-muted mb-0">
+                Trabajamos con 14 familias productoras de Villa Rica, Chanchamayo y Cusco, tostando semanalmente en lotes pequeños.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="feature-card p-4 h-100">
+              <div class="icon-box mb-3"><i class="bi bi-cake2-fill"></i></div>
+              <h3 class="h5 fw-bold">Horno Propio de Masa Madre</h3>
+              <p class="text-muted mb-0">
+                Nuestros croissants, tartaletas y bollería se fermentan durante 72 horas con mantequilla real y cacao de Piura.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="feature-card p-4 h-100">
+              <div class="icon-box mb-3"><i class="bi bi-award-fill"></i></div>
+              <h3 class="h5 fw-bold">Hospitalidad y Calibración</h3>
+              <p class="text-muted mb-0">
+                Un espacio cálido pensado para conversar, estudiar o trabajar mientras disfrutas bebidas preparadas con precisión.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos Destacados (Tarjetas Bootstrap) -->
+    <section class="py-5">
+      <div class="container py-3">
+        <div class="text-center mb-5">
+          <span class="section-kicker">Favoritos de la vitrina</span>
+          <h2 class="section-title">Los más pedidos de la semana</h2>
+          <p class="section-subtitle mx-auto">
+            Combina nuestros granos de especialidad con pastelería recién salida del horno.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-accent">Más vendido</span>
+                <img src="img/producto1.jpg" class="card-img-top" alt="Bolsa de café Villa Rica Origen">
+                <div class="card-hover-overlay">
+                  <a href="productos.html" class="btn btn-light btn-sm rounded-pill fw-semibold">Ver en carta</a>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">Villa Rica Origen</h3>
+                <ul class="tasting-notes mb-3">
+                  <li>Notas: Chocolate amargo y naranja</li>
+                  <li>Proceso: Lavado · 250g</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 42.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Villa Rica Origen (250g)" data-price="42.00">
+                    <i class="bi bi-plus-lg"></i> Añadir
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-sage">De barra</span>
+                <img src="img/producto2.jpg" class="card-img-top" alt="Café filtrado en Chemex de Osmi Bakery">
+                <div class="card-hover-overlay">
+                  <a href="productos.html" class="btn btn-light btn-sm rounded-pill fw-semibold">Ver en carta</a>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">Chemex de Altura</h3>
+                <ul class="tasting-notes mb-3">
+                  <li>Jazmín, durazno y miel floral</li>
+                  <li>Servicio en jarra de 350 ml</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 16.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Chemex de Altura" data-price="16.00">
+                    <i class="bi bi-plus-lg"></i> Añadir
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge">Recién horneado</span>
+                <img src="img/producto3.jpg" class="card-img-top" alt="Croissant artesanal y tarta de cacao">
+                <div class="card-hover-overlay">
+                  <a href="productos.html" class="btn btn-light btn-sm rounded-pill fw-semibold">Ver en carta</a>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">Dúo Croissant &amp; Cacao</h3>
+                <ul class="tasting-notes mb-3">
+                  <li>Mantequilla francesa fermentada</li>
+                  <li>Ganache de cacao Piura 70%</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 24.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Dúo Croissant & Cacao" data-price="24.00">
+                    <i class="bi bi-plus-lg"></i> Añadir
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <article class="card product-card h-100">
+              <div class="card-img-wrapper">
+                <span class="product-badge badge-accent">Equipamiento</span>
+                <img src="img/producto4.jpg" class="card-img-top" alt="Kit cerámico V60 para café filtrado">
+                <div class="card-hover-overlay">
+                  <a href="productos.html" class="btn btn-light btn-sm rounded-pill fw-semibold">Ver en carta</a>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">Kit Filtrado V60 Terracota</h3>
+                <ul class="tasting-notes mb-3">
+                  <li>Dripper cerámico + jarra vidrio</li>
+                  <li>Incluye 40 filtros de papel</li>
+                </ul>
+                <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                  <span class="price-tag">S/ 135.00</span>
+                  <button class="btn btn-sm btn-terracotta btn-add-cart" data-name="Kit Filtrado V60 Terracota" data-price="135.00">
+                    <i class="bi bi-plus-lg"></i> Añadir
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Métricas con plugin jQuery + Guía rápida en Lista Ordenada (<ol>) -->
+    <section class="py-5 bg-espresso">
+      <div class="container py-3">
+        <div class="row g-4 text-center mb-5 pb-3 border-bottom border-light border-opacity-10">
+          <div class="col-6 col-md-3">
+            <div class="display-5 fw-bold text-warning senda-counter" data-target="14" data-suffix="+">0</div>
+            <p class="small text-light opacity-75 mb-0">Fincas peruanas aliadas</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="display-5 fw-bold text-warning senda-counter" data-target="88.5" data-suffix="">0</div>
+            <p class="small text-light opacity-75 mb-0">Puntaje promedio en taza</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="display-5 fw-bold text-warning senda-counter" data-target="12500" data-suffix="+">0</div>
+            <p class="small text-light opacity-75 mb-0">Tazas y postres servidos</p>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="display-5 fw-bold text-warning senda-counter" data-target="6" data-suffix=" años">0</div>
+            <p class="small text-light opacity-75 mb-0">Horneando y tostando</p>
+          </div>
+        </div>
+
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="section-kicker text-warning">Guía para casa</span>
+            <h2 class="section-title text-white">Prepara un V60 perfecto en 4 pasos</h2>
+            <p class="text-light opacity-75 mb-4">
+              Sigue la receta base de los baristas de Osmi Bakery para acompañar tus mañanas con una extracción dulce y limpia.
+            </p>
+            <a href="contacto.html" class="btn btn-terracotta">Inscribirme a un taller</a>
+          </div>
+
+          <div class="col-lg-7">
+            <ol class="brew-steps-list text-dark mb-0">
+              <li>
+                <strong>Molienda media-fina y enjuague:</strong> Usa 18 g de café recién molido y humedece el filtro de papel con agua caliente.
+              </li>
+              <li>
+                <strong>Pre-infusión (Bloom):</strong> Vierte 40 ml de agua a 92 °C y deja reposar 35 segundos para liberar el aroma.
+              </li>
+              <li>
+                <strong>Vertido en espiral:</strong> Agrega el resto del agua en dos pulsos suaves hasta completar 300 ml totales.
+              </li>
+              <li>
+                <strong>Servicio inmediato:</strong> Agita suavemente la jarra para oxigenar y disfruta junto a tu croissant favorito.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página semántico -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="img/logo-osmi-light.png" alt="Logo Osmi Bakery" class="footer-logo-img">
+            <span class="fs-5 font-display fw-bold text-white ms-2">Bakery</span>
+          </div>
+          <p class="small">
+            Cafetería de especialidad y pastelería artesanal comprometida con el café peruano trazable, la masa madre y los momentos cálidos.
+          </p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram de Osmi Bakery">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook de Osmi Bakery">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="TikTok de Osmi Bakery">
+              <i class="bi bi-tiktok"></i>
+            </a>
+            <a href="https://sca.coffee/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Specialty Coffee Association">
+              <i class="bi bi-globe2"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5>Explorar</h5>
+          <ul class="list-unstyled small">
+            <li><a href="index.html" class="footer-link">Inicio</a></li>
+            <li><a href="nosotros.html" class="footer-link">Nosotros</a></li>
+            <li><a href="productos.html" class="footer-link">Productos</a></li>
+            <li><a href="contacto.html" class="footer-link">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h5>Nuestras Sedes</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2">
+              <strong class="text-white">Barranco (Matriz):</strong><br>
+              Av. Pedro de Osma 214<br>
+              Lun–Dom: 7:30 a.m. – 9:00 p.m.
+            </li>
+            <li>
+              <strong class="text-white">Miraflores (Barra):</strong><br>
+              Calle Bolívar 318<br>
+              Lun–Sáb: 8:00 a.m. – 8:30 p.m.
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Atención Directa</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-envelope me-2 text-warning"></i>hola@osmibakery.pe</li>
+            <li class="mb-2"><i class="bi bi-telephone me-2 text-warning"></i>+51 984 321 650</li>
+            <li>
+              <a href="https://sca.coffee/" target="_blank" rel="noopener noreferrer" class="footer-link text-warning">
+                Estándares SCA <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small">
+        <p class="mb-2 mb-md-0">&copy; 2026 Osmi Bakery. Todos los derechos reservados.</p>
+        <p class="mb-0 opacity-75">Proyecto web desarrollado con HTML5, CSS3, Bootstrap 5 y jQuery.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante Volver Arriba -->
+  <button id="btn-back-to-top" class="btn btn-terracotta shadow" type="button" aria-label="Volver arriba">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Offcanvas Carrito de Pedidos -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-display fw-bold" id="cartOffcanvasLabel">
+        <i class="bi bi-bag-heart text-danger me-2"></i>Tu Pedido · Osmi Bakery
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartFeedback" class="alert alert-success d-none" role="alert">
+        <i class="bi bi-check-circle-fill me-1"></i> ¡Pedido registrado! Pasa a recogerlo o coordina tu envío en <a href="contacto.html" class="alert-link">Contacto</a>.
+      </div>
+      <div id="cartItemsContainer" class="flex-grow-1 overflow-auto"></div>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">Total estimado:</span>
+          <span id="cartTotalAmount" class="fs-4 fw-bold font-display text-dark">S/ 0.00</span>
+        </div>
+        <button id="checkoutBtn" class="btn btn-terracotta w-100" type="button" disabled>
+          Confirmar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div id="liveCartToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="liveCartToastBody" class="toast-body">Producto agregado.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts: jQuery, Bootstrap 5 Bundle y Lógica Propia -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
